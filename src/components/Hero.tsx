@@ -1,99 +1,218 @@
+import { contact, plans } from "@/data/site";
+import { Icon } from "./Brand";
+
+function CardArt() {
+  return (
+    <div className="art" aria-hidden="true">
+      <svg className="waves" viewBox="0 0 1000 620" fill="none">
+        <defs>
+          <linearGradient id="light">
+            <stop stopColor="#005aff" stopOpacity="0" />
+            <stop offset=".49" stopColor="#338eff" />
+            <stop offset=".8" stopColor="#146bff" />
+            <stop offset="1" stopColor="#063594" />
+          </linearGradient>
+          <path
+            id="wave"
+            d="M0 475 C280 260 410 710 735 286 S1100 100 1230 130"
+          />
+        </defs>
+        {Array.from({ length: 50 }, (_, i) => (
+          <use
+            key={i}
+            href="#wave"
+            transform={`translate(565 415) rotate(${i * 0.54 - 12}) translate(-565 -415)`}
+            stroke="url(#light)"
+            opacity={0.72 - i * 0.012}
+            strokeWidth=".9"
+          />
+        ))}
+      </svg>
+      <div className="plastic">
+        <svg viewBox="0 0 500 310" fill="white">
+          <defs>
+            <linearGradient id="metal" x2=".9" y2="1">
+              <stop stopColor="#b0bdcc" />
+              <stop offset=".35" stopColor="#fff" />
+              <stop offset=".7" stopColor="#a8b6cb" />
+              <stop offset="1" stopColor="#f2faff" />
+            </linearGradient>
+            <linearGradient id="line" x2=".8" y2="1">
+              <stop stopColor="#fff" stopOpacity=".08" />
+              <stop offset=".55" stopColor="#97e6ff" stopOpacity=".76" />
+              <stop offset="1" stopColor="#91caff" stopOpacity=".15" />
+            </linearGradient>
+            <path
+              id="arc"
+              d="M-70 382C210 258 284 365 355 130S585 -16 645 58"
+            />
+          </defs>
+          <g fill="none" stroke="url(#line)" strokeWidth=".9">
+            {Array.from({ length: 66 }, (_, i) => (
+              <use
+                href="#arc"
+                key={i}
+                transform={`translate(${i * 1.1} ${i * 2.1}) rotate(${i * 0.44} 320 170)`}
+              />
+            ))}
+          </g>
+          <g transform="translate(32 29) scale(.94)">
+            <path d="M0 33 15 3h10L10 33ZM14 33 29 3h10L24 33Zm14 0 7-14 7 14Z" />
+            <text
+              x="47"
+              y="33"
+              fontSize="39"
+              fontWeight="820"
+              letterSpacing="-2"
+            >
+              BSG
+            </text>
+          </g>
+          <text
+            x="465"
+            y="51"
+            textAnchor="end"
+            fontSize="14"
+            letterSpacing="2.6"
+            fontWeight="550"
+          >
+            VIRTUAL
+          </text>
+          <g transform="translate(36 106)" stroke="#677da0" strokeWidth="1.2">
+            <rect width="62" height="47" rx="9" fill="url(#metal)" />
+            <path
+              d="M22 0v9l-6 6v17l6 6v9M40 0v9l6 6v17l-6 6v9M0 15h16m30 0h16M0 31h16m30 0h16M22 9h18M22 38h18"
+              fill="none"
+            />
+            <path
+              d="M78 17q4 6 0 13m6-17q7 10 0 21m6-25q9 14 0 29m6-33q12 18 0 37"
+              stroke="white"
+              strokeWidth="3.1"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
+          {Array.from({ length: 12 }, (_, i) => (
+            <circle
+              key={i}
+              cx={42 + Math.floor(i / 4) * 98 + (i % 4) * 17}
+              cy="201"
+              r="5"
+            />
+          ))}
+          <text
+            x="330"
+            y="212"
+            fontSize="32"
+            letterSpacing="4"
+            fontWeight="500"
+          >
+            4829
+          </text>
+          <text
+            x="35"
+            y="272"
+            fontSize="17"
+            fontWeight="500"
+            letterSpacing="2.5"
+          >
+            BSG PAY
+          </text>
+          <circle cx="408" cy="256" r="29" fill="#ff1834" />
+          <circle cx="443" cy="256" r="29" fill="#ffae0c" />
+          <path
+            d="M425.5 233a29 29 0 0 1 0 46 29 29 0 0 1 0-46"
+            fill="#ff6200"
+          />
+        </svg>
+      </div>
+      <div className="paypal">
+        <svg viewBox="0 0 48 54">
+          <path fill="#003087" d="M11 2h20q17 0 13 16-3 15-21 15h-4l-2 12H4z" />
+          <path
+            fill="#009cde"
+            d="M19 14h17q14 0 10 15-3 12-16 12h-4l-2 11H13z"
+          />
+          <path fill="#012169" d="M16 33l3-19h17q5 0 8 2-2 17-21 17z" />
+        </svg>
+      </div>
+      <div className="verified">
+        <svg viewBox="0 0 82 90">
+          <defs>
+            <linearGradient id="glass" x2=".6" y2="1">
+              <stop stopColor="#9defff" />
+              <stop offset=".48" stopColor="#228aff" />
+              <stop offset="1" stopColor="#003cd9" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M41 3Q59 14 78 16V40Q77 69 41 87 5 69 4 40V16Q23 14 41 3Z"
+            fill="url(#glass)"
+            stroke="#a9deff"
+            strokeWidth="2"
+          />
+          <path
+            d="M41 10Q58 20 72 21V40Q71 65 41 80 11 65 10 40V21Q24 20 41 10Z"
+            fill="#0362ec"
+            fillOpacity=".35"
+            stroke="#a5daff"
+            strokeOpacity=".6"
+          />
+          <path
+            d="m25 44 11 11 21-23"
+            stroke="white"
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
   return (
-    <section
-      id="inicio"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-black">
-        <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-black to-yellow-900/20"></div>
-        {/* Animated background shapes */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="space-y-8">
-          {/* Main Heading */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
-            <span className="text-white">Verificación de</span>
+    <section className="hero">
+      <div className="wrap intro">
+        <div className="pitch">
+          <span className="location">
+            <svg width="21" viewBox="0 0 24 16" aria-hidden="true">
+              <path fill="#ffcd00" d="M0 0h24v6H0z" />
+              <path fill="#124acb" d="M0 5.33h24V11H0z" />
+              <path fill="#ef3340" d="M0 10.67h24V16H0z" />
+              <path
+                d="M6.5 10Q12 3.7 17.5 10"
+                stroke="white"
+                strokeDasharray=".8 1"
+                fill="none"
+              />
+            </svg>
+            Disponible en Venezuela
+          </span>
+          <h1>
+            Tarjeta virtual
             <br />
-            <span className="gradient-text">Cuentas PayPal</span>
+            para verificar
             <br />
-            <span className="text-white">Sin Complicaciones</span>
+            tu <span>PayPal</span>
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Servicio profesional de verificación de cuentas PayPal mediante
-            tarjetas de crédito.
-            <span className="text-yellow-400 font-semibold">
-              {" "}
-              Rápido, seguro y confiable.
-            </span>
+          <p>
+            Obtén tu Mastercard virtual desde{" "}
+            <strong>${plans[0].price} USD</strong>. Paga en bolívares por Pago
+            Móvil y recibe asistencia paso a paso.
           </p>
-
-          {/* Key Features */}
-          <div className="flex flex-wrap justify-center gap-4 text-sm md:text-base">
-            <div className="bg-gray-900/50 backdrop-blur-sm px-4 py-2 rounded-full border border-red-600/30">
-              <span className="text-red-400">✓</span> Proceso 100% Seguro
-            </div>
-            <div className="bg-gray-900/50 backdrop-blur-sm px-4 py-2 rounded-full border border-yellow-600/30">
-              <span className="text-yellow-400">✓</span> Verificación
-              Instantánea
-            </div>
-            <div className="bg-gray-900/50 backdrop-blur-sm px-4 py-2 rounded-full border border-red-600/30">
-              <span className="text-red-400">✓</span> Soporte 24/7
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-            <a
-              href="https://wa.me/573104430801?text=¡Hola! 👋 Vengo desde su página web y estoy interesado en verificar mi cuenta PayPal. ¿Podrían ayudarme con el proceso?"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gradient-red-yellow text-white px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-red-500/25"
-            >
-              Verificar Mi Cuenta Ahora
+          <div className="actions">
+            <a className="btn primary" href={contact()}>
+              Solicitar tarjeta <Icon name="arrow" />
             </a>
-            <a
-              href="#servicios"
-              className="border-2 border-yellow-400 text-yellow-400 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-yellow-400 hover:text-black transition-all duration-300"
-            >
-              Ver Planes Disponibles
+            <a className="btn" href="#servicios">
+              Ver planes <Icon name="down" />
             </a>
           </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-16 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold gradient-text">
-                +500
-              </div>
-              <div className="text-gray-400 mt-2">Cuentas Verificadas</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold gradient-text">
-                99.9%
-              </div>
-              <div className="text-gray-400 mt-2">Tasa de Éxito</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold gradient-text">
-                24/7
-              </div>
-              <div className="text-gray-400 mt-2">Soporte Disponible</div>
-            </div>
-          </div>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse"></div>
-        </div>
+        <CardArt />
       </div>
     </section>
   );

@@ -1,24 +1,9 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { origin } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/admin/", "/api/", "/private/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        crawlDelay: 1,
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-        crawlDelay: 2,
-      },
-    ],
-    sitemap: "https://bsg-pay.vercel.app/sitemap.xml",
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: origin + "/sitemap.xml",
   };
 }
